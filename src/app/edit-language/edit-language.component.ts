@@ -12,6 +12,7 @@ import { Subject, takeUntil } from "rxjs";
     selector: "app-edit-language",
     templateUrl: "./edit-language.component.html",
     styleUrl: "./edit-language.component.scss",
+    // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -22,7 +22,7 @@ export class LanguageService {
 
     if (queryString === "?") {
       queryString = "";
-    } else if (queryString.endsWith("&")) {
+    } else {
       queryString = queryString.slice(0, -1);
     }
 

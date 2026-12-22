@@ -1,3 +1,4 @@
+import type { Mock } from "vitest";
 import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 import { LanguageListComponent } from "./language-list.component";
 import { LanguageService } from "@services/language.service";
@@ -11,8 +12,13 @@ import { MatTableDataSource } from "@angular/material/table";
 describe("LanguageListComponent", () => {
   let component: LanguageListComponent;
   let fixture: ComponentFixture<LanguageListComponent>;
-  const mockLanguageService = jasmine.createSpyObj("LanguageService", ["getLanguages", "deleteLanguage"]);
-  const mockMatDialog = jasmine.createSpyObj("MatDialog", ["open"]);
+  const mockLanguageService = {
+    getLanguages: vi.fn().mockName("LanguageService.getLanguages"),
+    deleteLanguage: vi.fn().mockName("LanguageService.deleteLanguage")
+  };
+  const mockMatDialog = {
+    open: vi.fn().mockName("MatDialog.open")
+  };
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -36,10 +42,10 @@ describe("LanguageListComponent", () => {
   });
 
   describe("ngOnInit()", () => {
-    let getLanguagesSpy: jasmine.Spy;
+    let getLanguagesSpy: Mock;
 
     beforeEach(() => {
-      getLanguagesSpy = spyOn(component, "getLanguages");
+      getLanguagesSpy = vi.spyOn(component, "getLanguages").mockReturnValue(undefined);
     });
 
     it("should call getLanguages()", () => {
@@ -56,12 +62,12 @@ describe("LanguageListComponent", () => {
   });
 
   describe("ngOnDestroy()", () => {
-    let nextSpy: jasmine.Spy;
-    let completeSpy: jasmine.Spy;
+    let nextSpy: Mock;
+    let completeSpy: Mock;
 
     beforeEach(() => {
-      nextSpy = spyOn(component.destroy$, "next");
-      completeSpy = spyOn(component.destroy$, "complete");
+      nextSpy = vi.spyOn(component.destroy$, "next").mockReturnValue(undefined);
+      completeSpy = vi.spyOn(component.destroy$, "complete").mockReturnValue(undefined);
     });
 
     it("should call destroy$.next()", () => {
@@ -76,12 +82,12 @@ describe("LanguageListComponent", () => {
   });
 
   describe("getLanguages()", () => {
-    let errorSpy: jasmine.Spy;
-    const langs: Languages = {languages: []};
+    let errorSpy: Mock;
+    const langs: Languages = { languages: [] };
 
     beforeEach(() => {
-      mockLanguageService.getLanguages.and.returnValue(of(langs));
-      errorSpy = spyOn(console, "error");
+      mockLanguageService.getLanguages.mockReturnValue(of(langs));
+      errorSpy = vi.spyOn(console, "error").mockReturnValue(undefined);
     });
 
     it("should call languageService.getLanguages()", () => {
@@ -95,24 +101,24 @@ describe("LanguageListComponent", () => {
     });
 
     it("should call console.error()", () => {
-      mockLanguageService.getLanguages.and.returnValue(throwError(() => "error"));
+      mockLanguageService.getLanguages.mockReturnValue(throwError(() => "error"));
       component.getLanguages();
       expect(errorSpy).toHaveBeenCalledWith("error");
     });
   });
 
   describe("openDialog()", () => {
-    let errorSpy: jasmine.Spy;
+    let errorSpy: Mock;
     const lang: Language = { _id: "1" } as Language;
 
     beforeEach(() => {
-      errorSpy = spyOn(console, "error");
-      mockLanguageService.deleteLanguage.calls.reset();
-      mockLanguageService.deleteLanguage.and.returnValue(of(null));
+      errorSpy = vi.spyOn(console, "error").mockReturnValue(undefined);
+      mockLanguageService.deleteLanguage.mockClear();
+      mockLanguageService.deleteLanguage.mockReturnValue(of(null));
       component.dataSource = {
         data: [lang]
       } as unknown as MatTableDataSource<Language, MatPaginator>;
-      mockMatDialog.open.and.returnValue({ afterClosed: () => of(true) });
+      mockMatDialog.open.mockReturnValue({ afterClosed: () => of(true) });
     });
 
     it("should call dialog.open()", () => {
@@ -127,7 +133,7 @@ describe("LanguageListComponent", () => {
     });
 
     it("should do nothing if filter fails", () => {
-      mockMatDialog.open.and.returnValue({ afterClosed: () => of(false) });
+      mockMatDialog.open.mockReturnValue({ afterClosed: () => of(false) });
       component.openDialog(lang);
       expect(mockLanguageService.deleteLanguage).not.toHaveBeenCalled();
     });
@@ -152,7 +158,7 @@ describe("LanguageListComponent", () => {
     });
 
     it("should call console.error()", () => {
-      mockLanguageService.deleteLanguage.and.returnValue(throwError(() => "error"));
+      mockLanguageService.deleteLanguage.mockReturnValue(throwError(() => "error"));
       component.openDialog(lang);
       expect(errorSpy).toHaveBeenCalledWith("error");
     });

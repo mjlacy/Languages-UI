@@ -6,14 +6,14 @@ describe("InvalidErrorStateMatcher", () => {
     const iesm: InvalidErrorStateMatcher = new InvalidErrorStateMatcher();
 
     it("should return false if given control is null", () => {
-      expect(iesm.isErrorState(null, new FormGroupDirective([], [], undefined))).toBeFalse();
+      expect(iesm.isErrorState(null, new FormGroupDirective([], [], undefined))).toBe(false);
     });
 
     it("should return false if given control is valid", () => {
       const ctrl: FormControl = new FormControl({
         name: []
       });
-      expect(iesm.isErrorState(ctrl, new FormGroupDirective([], [], undefined))).toBeFalse();
+      expect(iesm.isErrorState(ctrl, new FormGroupDirective([], [], undefined))).toBe(false);
     });
 
     it("should return false if given control is untouched", () => {
@@ -21,13 +21,13 @@ describe("InvalidErrorStateMatcher", () => {
         name: [Validators.required]
       });
       ctrl.markAsUntouched();
-      expect(iesm.isErrorState(ctrl, new FormGroupDirective([], [], undefined))).toBeFalse();
+      expect(iesm.isErrorState(ctrl, new FormGroupDirective([], [], undefined))).toBe(false);
     });
 
     it("should return true if given control is not nullish, is invalid, and is touched", () => {
       const ctrl: FormControl = new FormControl(null, Validators.required);
       ctrl.markAsTouched();
-      expect(iesm.isErrorState(ctrl, new FormGroupDirective([], [], undefined))).toBeTrue();
+      expect(iesm.isErrorState(ctrl, new FormGroupDirective([], [], undefined))).toBe(true);
     });
   });
 });

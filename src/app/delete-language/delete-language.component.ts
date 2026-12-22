@@ -6,6 +6,7 @@ import { DeleteDialogData } from "@models/language.model";
     selector: "app-delete-language",
     templateUrl: "./delete-language.component.html",
     styleUrl: "./delete-language.component.scss",
+    // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

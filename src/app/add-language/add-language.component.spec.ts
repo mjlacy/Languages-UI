@@ -1,14 +1,8 @@
+import type { Mock } from "vitest";
 import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 import { AddLanguageComponent } from "./add-language.component";
 import { LanguageService } from "@services/language.service";
-import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators
-} from "@angular/forms";
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatDatepickerModule } from "@angular/material/datepicker";
@@ -24,7 +18,9 @@ describe("AddLanguageComponent", () => {
   let formGroup: FormGroup<LanguageForm>;
   let router: Router;
   const formBuilder: FormBuilder = new FormBuilder();
-  const mockLanguageService = jasmine.createSpyObj("LanguageService", ["addLanguage"]);
+  const mockLanguageService = {
+      addLanguage: vi.fn().mockName("LanguageService.addLanguage")
+  };
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -36,7 +32,7 @@ describe("AddLanguageComponent", () => {
         ReactiveFormsModule,
         RouterModule.forRoot([])
       ],
-      providers : [
+      providers: [
         MatDatepickerModule,
         provideHttpClientTesting(),
         { provide: LanguageService, useValue: mockLanguageService }
@@ -66,10 +62,10 @@ describe("AddLanguageComponent", () => {
   });
 
   describe("ngOnInit()", () => {
-    let buildFormSpy: jasmine.Spy;
+    let buildFormSpy: Mock;
 
     beforeEach(() => {
-      buildFormSpy = spyOn(component, "buildForm");
+      buildFormSpy = vi.spyOn(component, "buildForm").mockReturnValue(undefined);
     });
 
     it("should call buildForm()", () => {
@@ -79,12 +75,12 @@ describe("AddLanguageComponent", () => {
   });
 
   describe("ngOnDestroy()", () => {
-    let nextSpy: jasmine.Spy;
-    let completeSpy: jasmine.Spy;
+    let nextSpy: Mock;
+    let completeSpy: Mock;
 
     beforeEach(() => {
-      nextSpy = spyOn(component.destroy$, "next");
-      completeSpy = spyOn(component.destroy$, "complete");
+      nextSpy = vi.spyOn(component.destroy$, "next").mockReturnValue(undefined);
+      completeSpy = vi.spyOn(component.destroy$, "complete").mockReturnValue(undefined);
     });
 
     it("should call destroy$.next()", () => {
@@ -99,11 +95,11 @@ describe("AddLanguageComponent", () => {
   });
 
   describe("buildForm()", () => {
-    let groupSpy: jasmine.Spy;
+    let groupSpy: Mock;
 
     beforeEach(() => {
       // @ts-expect-error // formBuilder is private
-      groupSpy = spyOn(component.formBuilder, "group").and.returnValue(formGroup);
+      groupSpy = vi.spyOn(component.formBuilder, "group").mockReturnValue(formGroup);
     });
 
     it("should call formBuilder.group()", () => {
@@ -131,7 +127,7 @@ describe("AddLanguageComponent", () => {
 
       expect(component.creators.length).toBe(2);
       expect(component.creators.at(1).value).toBe("");
-      expect(component.creators.at(1).hasValidator(Validators.required)).toBeTrue();
+      expect(component.creators.at(1).hasValidator(Validators.required)).toBe(true);
     });
   });
 
@@ -158,7 +154,7 @@ describe("AddLanguageComponent", () => {
       expect(component.extensions.at(1).value).toBe("");
 
       component.extensions.at(1).setValue("test");
-      expect(component.extensions.at(1).hasValidator(Validators.required)).toBeTrue();
+      expect(component.extensions.at(1).hasValidator(Validators.required)).toBe(true);
       expect(component.extensions?.at(1)?.errors).toEqual({
         pattern: {
           requiredPattern: `${globals.constants.EXTENSION_REGEX}`,
@@ -200,16 +196,16 @@ describe("AddLanguageComponent", () => {
   });
 
   describe("onSubmit()", () => {
-    let getLanguageFromFormSpy: jasmine.Spy;
-    let navigateSpy: jasmine.Spy;
-    let errorSpy: jasmine.Spy;
+    let getLanguageFromFormSpy: Mock;
+    let navigateSpy: Mock;
+    let errorSpy: Mock;
     const lang: Language = {} as Language;
 
     beforeEach(() => {
-      getLanguageFromFormSpy = spyOn(component, "getLanguageFromForm").and.returnValue(lang);
-      navigateSpy = spyOn(router, "navigate");
-      errorSpy = spyOn(console, "error");
-      mockLanguageService.addLanguage.and.returnValue(of(null));
+      getLanguageFromFormSpy = vi.spyOn(component, "getLanguageFromForm").mockReturnValue(lang);
+      navigateSpy = vi.spyOn(router, "navigate");
+      errorSpy = vi.spyOn(console, "error").mockReturnValue(undefined);
+      mockLanguageService.addLanguage.mockReturnValue(of(null));
     });
 
     it("should call getLanguageFromForm()", () => {
@@ -228,17 +224,17 @@ describe("AddLanguageComponent", () => {
     });
 
     it("should call console.error() on error", () => {
-      mockLanguageService.addLanguage.and.returnValue(throwError(() => "error"));
+      mockLanguageService.addLanguage.mockReturnValue(throwError(() => "error"));
       component.onSubmit();
       expect(errorSpy).toHaveBeenCalledWith("error");
     });
   });
 
   describe("cancelSubmission()", () => {
-    let navigateSpy: jasmine.Spy;
+    let navigateSpy: Mock;
 
-    beforeEach(() =>{
-      navigateSpy = spyOn(router, "navigate");
+    beforeEach(() => {
+      navigateSpy = vi.spyOn(router, "navigate");
     });
 
     it("should call router.navigate() on success", () => {

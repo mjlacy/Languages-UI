@@ -12,9 +12,9 @@ describe("DeleteLanguageComponent", () => {
         MatDialogModule
       ],
       declarations: [DeleteLanguageComponent],
-      providers : [
+      providers: [
         { provide: MAT_DIALOG_DATA, useValue: {} },
-        { provide: MatDialogRef, useValue: {}}
+        { provide: MatDialogRef, useValue: {} }
       ]
     })
     .compileComponents();
