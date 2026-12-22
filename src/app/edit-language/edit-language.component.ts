@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from "@angular/core";
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { Language, LanguageForm } from "@models/language.model";
 import { LanguageService } from "@services/language.service";
@@ -12,6 +12,7 @@ import { Subject, takeUntil } from "rxjs";
     selector: "app-edit-language",
     templateUrl: "./edit-language.component.html",
     styleUrl: "./edit-language.component.scss",
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditLanguageComponent implements OnInit, OnDestroy {

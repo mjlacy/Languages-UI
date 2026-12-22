@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, inject, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Language, Languages } from "@models/language.model";
 import { LanguageService } from "@services/language.service";
@@ -13,6 +13,7 @@ import { Subject, takeUntil } from "rxjs";
     selector: "app-language-list",
     templateUrl: "./language-list.component.html",
     styleUrl: "./language-list.component.scss",
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LanguageListComponent implements OnInit, AfterViewInit, OnDestroy {

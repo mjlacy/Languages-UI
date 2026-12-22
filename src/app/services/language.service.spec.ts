@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { LanguageService } from "./language.service";
 import { environment } from "@environments/environment";
 import { Language, Languages } from "@models/language.model";
-import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 
 describe("LanguageService", () => {
   let httpTestingController: HttpTestingController;
@@ -13,7 +13,7 @@ describe("LanguageService", () => {
     TestBed.configureTestingModule({
       providers: [
         LanguageService,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
       ]
     });

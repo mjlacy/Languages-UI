@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule, provideClientHydration } from "@angular/platform-browser";
+import { BrowserModule, provideClientHydration, withNoIncrementalHydration } from "@angular/platform-browser";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { LanguageListComponent } from "./language-list/language-list.component";
@@ -55,7 +55,7 @@ import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } fr
     ReactiveFormsModule
   ],
   providers: [
-    provideClientHydration(),
+    provideClientHydration(withNoIncrementalHydration()),
     provideHttpClient(withInterceptorsFromDi(), withFetch()),
     provideAnimations(),
     provideNativeDateAdapter(),

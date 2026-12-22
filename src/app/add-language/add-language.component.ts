@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from "@angular/core";
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { LanguageService } from "@services/language.service";
 import { HttpErrorResponse } from "@angular/common/http";
 import { Router } from "@angular/router";
@@ -12,6 +12,7 @@ import { Subject, takeUntil } from "rxjs";
     selector: "app-add-language",
     templateUrl: "./add-language.component.html",
     styleUrl: "./add-language.component.scss",
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AddLanguageComponent implements OnInit, OnDestroy {
